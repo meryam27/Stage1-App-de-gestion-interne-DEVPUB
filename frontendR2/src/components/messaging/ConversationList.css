@@ -1,0 +1,262 @@
+.conversation-list {
+  height: 100%;
+  overflow-y: auto;
+}
+
+.conversation-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.conversation-item:hover {
+  background-color: #f5f5f5;
+}
+
+.conversation-item img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 15px;
+}
+
+.conversation-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.conversation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+  position: relative;
+}
+
+.conversation-header h4 {
+  margin: 0;
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.message-time {
+  font-size: 1.2rem;
+  color: #888;
+  position: absolute;
+  top: 6.4rem;
+  left: -5.7rem;
+}
+
+.message-preview {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conversation-footer {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.user-role,
+.user-position {
+  font-size: 12px;
+  color: #666;
+  padding: 2px 6px;
+  background-color: #f0f0f0;
+  border-radius: 10px;
+}
+
+.unread-count {
+  background-color: #204d21;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.conversation-actions {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #480d0d;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 5px;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-btn:hover {
+  background-color: #ffe6e6;
+}
+
+.delete-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.delete-confirm {
+  position: absolute;
+  right: 40px;
+  top: 0;
+  background: white;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  width: 180px;
+}
+
+.delete-confirm p {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.confirm-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.confirm-yes,
+.confirm-no {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.confirm-yes {
+  background-color: #5c2c2c;
+  color: white;
+}
+
+.confirm-yes:hover {
+  background-color: #ff3333;
+}
+
+.confirm-no {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.confirm-no:hover {
+  background-color: #e0e0e0;
+}
+/* Responsive styles */
+
+/* Tablettes <= 990px */
+@media (max-width: 990px) {
+  .conversation-item {
+    padding: 10px 12px;
+  }
+
+  .conversation-item img {
+    width: 45px;
+    height: 45px;
+    margin-right: 12px;
+  }
+
+  .conversation-header h4 {
+    font-size: 15px;
+  }
+
+  .message-preview {
+    font-size: 13px;
+  }
+
+  .message-time {
+    font-size: 1rem;
+    position: absolute; /* éviter le chevauchement */
+    margin-left: 0.5rem; /* pousse l'heure à droite */
+  }
+}
+
+/* Mobiles <= 600px */
+@media (max-width: 600px) {
+  .conversation-item {
+    padding: 8px 10px;
+  }
+
+  .conversation-item img {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+  }
+
+  .conversation-header h4 {
+    font-size: 14px;
+    max-width: 60%; /* éviter le dépassement */
+  }
+
+  .message-preview {
+    font-size: 12px;
+    max-width: 100%;
+  }
+
+  .message-time {
+    font-size: 0.9rem;
+    margin-left: 5px;
+  }
+
+  .user-role,
+  .user-position {
+    font-size: 11px;
+    padding: 2px 5px;
+  }
+
+  .unread-count {
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+  }
+
+  .delete-btn {
+    font-size: 14px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .delete-confirm {
+    width: 160px;
+    padding: 8px;
+  }
+
+  .delete-confirm p {
+    font-size: 12px;
+  }
+
+  .confirm-yes,
+  .confirm-no {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+}

@@ -1,0 +1,269 @@
+/***************************/
+/* Profil.css */
+
+/* Styles de base */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.profil-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin-left: 20rem; /* Espace pour la navbar */
+  transition: margin-left 0.3s ease;
+}
+
+.background {
+  position: fixed;
+  top: 0;
+  left: 20rem;
+  right: 0;
+  height: 50vh;
+  background: linear-gradient(135deg, #fcfbfb 0%, #fd8989 100%);
+  z-index: 0;
+  transition: left 0.3s ease, width 0.3s ease;
+}
+
+.profil-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  width: 80%;
+  max-width: 700px;
+  margin: 5rem auto;
+  padding: 2rem;
+  position: relative;
+
+  height: 55rem;
+  top: 6rem;
+  margin-right: 35rem;
+}
+
+.profil-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.profil-photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid white;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  margin-top: -75px;
+  background-color: #f5f5f5;
+  margin-top: 2rem;
+}
+
+.profil-name {
+  margin: 1rem 0 0.5rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1rem;
+  color: #333;
+}
+
+.profil-position {
+  color: #666;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.profil-details {
+  padding: 0 1.5rem;
+}
+
+.profil-details p {
+  margin: 1rem 0;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: #555;
+}
+
+.profil-details strong {
+  color: #333;
+  min-width: 100px;
+  display: inline-block;
+}
+
+/* Responsive styles */
+@media (max-width: 992px) {
+  .profil-container {
+    margin-left: 0rem;
+  }
+
+  .background {
+    left: 0;
+  }
+
+  .profil-card {
+    width: 80%;
+    margin: 3rem auto;
+    top: 6rem;
+    height: 55rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .profil-card {
+    padding: 1.5rem;
+    height: 50rem;
+    width: 50rem;
+    margin-top: 14rem;
+    padding-bottom: 10rem;
+    margin: 14rem auto;
+  }
+
+  .profil-photo {
+    width: 120px;
+    height: 120px;
+    margin-top: 20px;
+  }
+
+  .profil-name {
+    font-size: 1.7rem;
+  }
+
+  .profil-position {
+    font-size: 1.4rem;
+  }
+
+  .profil-details p {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .profil-card {
+    width: 100%;
+    padding: 2rem;
+    top: 10rem;
+    height: 45rem;
+  }
+
+  .profil-photo {
+    width: 100px;
+    height: 100px;
+    margin-top: 10px;
+  }
+
+  .profil-name {
+    font-size: 1.5rem;
+  }
+
+  .profil-details {
+    padding: 0 0.5rem;
+  }
+
+  .profil-details p {
+    display: flex;
+    font-size: 1rem;
+  }
+
+  .profil-details strong {
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+}
+.password-form {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rem; /* largeur plus raisonnable */
+  max-width: 90%;
+  padding: 25px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeIn 0.3s ease-in-out;
+  z-index: 1000;
+  opacity: 0.95;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 12px 45px 12px 12px; /* espace pour l'icône à droite */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input-wrapper input:focus {
+  border-color: #34dbbc;
+  box-shadow: 0 0 6px rgba(52, 219, 188, 0.3);
+}
+
+.eye-icon {
+  position: absolute;
+  right: 12px;
+  cursor: pointer;
+  font-size: 18px;
+  color: #888;
+  transition: color 0.3s;
+}
+
+.eye-icon:hover {
+  color: #34dbbc;
+}
+
+.password-form button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.password-form button:first-of-type {
+  background-color: #34dbbc;
+  color: white;
+}
+
+.password-form button:first-of-type:hover {
+  background-color: #2cbaa0;
+}
+
+.password-form button:last-of-type {
+  background-color: #d2cccc;
+  color: white;
+}
+
+.password-form button:last-of-type:hover {
+  background-color: #7d7676;
+}
+
+/* Animation légère */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
