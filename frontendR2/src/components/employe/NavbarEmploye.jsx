@@ -16,6 +16,7 @@ const NavbarEmploye = () => {
   const [profil, setProfil] = useState({});
   const toggleMenu = () => setMenuOpen(!menuOpen);
   const navigate = useNavigate();
+  const API_BASE_URL=import.meta.env.VITE_API_URL;
 
   useEffect(() => {
     const token = localStorage.getItem("token");

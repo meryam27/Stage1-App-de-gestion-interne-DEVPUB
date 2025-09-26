@@ -1,5 +1,5 @@
+require("dotenv").config();
 const express = require("express");
-const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/auth.routes");
 const cors = require("cors");
@@ -8,7 +8,8 @@ const http = require('http');
 const socketio = require('socket.io');
 const messageRoutes = require("./routes/message.routes");
 
-
+const reportRoutes = require('./routes/reports.routes');
+const { startDailyReportCron } = require('./utils/dailyReportCron');
 const notificationRoutes = require('./routes/notification.routes');
 const authMiddleware = require("./middlewares/auth.middleware");
 const adminDashboardRoutes = require("./routes/admin/dashboard.routes");
@@ -32,7 +33,7 @@ const server = http.createServer(app);
 
 app.use(express.urlencoded({ extended: true }));
 
-dotenv.config();
+
 connectDB();
 
 app.use(cors({
@@ -83,6 +84,8 @@ app.use("/api/employee/projects", projectEmployeRoute);
 app.use("/api/employee/tasks", taskEmployeRoute);
 app.use('/api/notifications', notificationRoutes);
 app.use("/api/messages", messageRoutes);
+// Dans app.js ou server.js
+app.use('/api/reports', reportRoutes);
 
 // Gestion des connexions Socket.IO
 io.on('connection', (socket) => {
@@ -101,6 +104,7 @@ io.on('connection', (socket) => {
 
 // Exportez io pour l'utiliser dans les contrôleurs
 app.set('io', io);
+startDailyReportCron();
 
 const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => console.log(`🚀 Serveur démarré sur le port ${PORT}`));

@@ -33,6 +33,7 @@ const NotificationSchema = new mongoose.Schema({
       'project_assigned',
       'profile_updated',
       'account_created',
+      "project_team_updated",
       'new_employee',
       'employee_update',
       'employee_deleted',

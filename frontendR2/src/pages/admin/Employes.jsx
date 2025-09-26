@@ -218,12 +218,20 @@ const Employes = () => {
       setEmployes([...employes, response.data.employee]);
       setFilteredEmployes([...filteredEmployes, response.data.employee]);
       setIsAddModalOpen(false);
-      toast.success("Employé ajouté avec succès");
+      //toast.success("Employé ajouté avec succès");
     } catch (error) {
-      console.error("Error adding employee:", error);
+    console.error("Error adding employee:", error);
+    
+    // Modifier cette partie pour renvoyer l'erreur au modal
+    if (error.response && error.response.data) {
+      // Renvoyer l'erreur pour qu'elle soit affichée dans le formulaire
+      throw error;
+    } else {
       toast.error("Erreur lors de l'ajout de l'employé");
+      throw new Error("Erreur de connexion au serveur");
     }
-  };
+  }
+};
 
   const handleUpdateEmployee = async (id, updatedData) => {
     try {

@@ -1,6 +1,9 @@
 {
   "dependencies": {
     "bootstrap": "^5.3.7",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^7.0.6",
+    "pdfkit": "^0.17.2",
     "toast": "^0.5.4"
   },
   "devDependencies": {

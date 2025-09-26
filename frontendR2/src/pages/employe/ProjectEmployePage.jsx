@@ -66,19 +66,49 @@ const ProjectEmployePage = () => {
       toast.warning(notification.message);
     };
 
-    const handleProjectAssigned = (data) => {
-      const { project, notification } = data;
+    // const handleProjectAssigned = (data) => {
+    //   const { project, notification } = data;
       
-      // Ajouter le projet à la liste s'il n'existe pas déjà
-      setProjects(prev => {
-        const exists = prev.some(p => p._id === project._id);
-        return exists ? prev : [...prev, project];
-      });
-      
-      // Afficher la notification
-      toast.success(notification.message);
-    };
+    //   // Ajouter le projet à la liste s'il n'existe pas déjà
+    //   setProjects(prev => {
+    //     const exists = prev.some(p => p._id === project._id);
+    //     return exists ? prev : [...prev, project];
+    //   });
+    //   if(notification?.message)
+    //   // Afficher la notification
+    //   toast.success(notification.message);
+    // };
 
+    const handleProjectAssigned = (data) => {
+  // Gestion des deux formats d'émission
+  let project, notification;
+  
+  if (data.project && data.notification) {
+    // Format: { project, notification }
+    project = data.project;
+    notification = data.notification;
+  } else {
+    // Format: projet direct
+    project = data;
+    notification = null;
+  }
+  
+  // Vérification de sécurité avant d'accéder à _id
+  if (!project || !project._id) {
+    console.error('Projet invalide reçu:', project);
+    return;
+  }
+  
+  // Ajouter le projet à la liste s'il n'existe pas déjà
+  setProjects(prev => {
+    const exists = prev.some(p => p && p._id === project._id);
+    return exists ? prev : [...prev, project];
+  });
+  
+  if (notification?.message) {
+toast.success(notification.message);
+  }
+};
     const handleRefreshProjects = async () => {
       try {
         const res = await axios.get(

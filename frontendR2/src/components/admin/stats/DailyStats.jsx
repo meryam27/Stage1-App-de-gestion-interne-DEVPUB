@@ -13,6 +13,12 @@ const DailyStats = ({ data }) => {
       dataIndex: 'title',
       key: 'title',
     },
+      {
+    title: 'Assignée à',
+    dataIndex: ['assignedTo', 'name'], // Nouvelle colonne
+    key: 'assignedTo',
+    render: (name) => name || 'Non assignée',
+  },
     {
       title: 'Projet',
       dataIndex: ['project', 'name'],

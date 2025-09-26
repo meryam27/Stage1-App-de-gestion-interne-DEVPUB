@@ -342,12 +342,147 @@ exports.deleteEmployee = async (req, res) => {
   }
 };
 
+// exports.updateEmployee = asyncHandler(async (req, res) => {
+//   const employee = await User.findById(req.params.id);
+//   if (!employee) {
+//     return res.status(404).json({ message: "Employé non trouvé" });
+//   }
+// const baseUrl=`${req.protocol}://${req.get("host")}/public/`;
+//   // Préparer les updates
+//   const updates = {
+//     name: req.body.name,
+//     email: req.body.email || employee.email,
+//     position: req.body.position || employee.position,
+//     cin: req.body.cin || employee.cin,
+//     role: req.body.role || employee.role,
+//     removePhoto: req.body.removePhoto === "true" ? true : false,
+//     updatedAt: new Date(),
+//   };
+
+//   // Gestion de la suppression des anciennes photos
+//   const oldPhoto = employee.profilePhoto;
+//   //const oldThumb = employee.profilePhotoThumb;
+
+//   // Gestion de la photo
+//   if (req.file?.profilePhoto) {
+//     // Utiliser directement le chemin du middleware
+//     updates.profilePhoto = req.file.profilePhoto;
+//     updates.profilePhotoThumb = req.file.profilePhotoThumb;
+
+//     // Supprimer les anciennes photos si elles existent et ne sont pas des photos par défaut
+//     if (oldPhoto) {
+//       const fullPhotoPath = path.join("public", oldPhoto);
+//       //const fullThumbPath = path.join('public', oldThumb);
+
+//       if (fs.existsSync(fullPhotoPath)) fs.unlinkSync(fullPhotoPath);
+//       else
+//         res.json({
+//           message: "photo n'existe pas physiquemnt su le path indiquer",
+//         });
+//       // if (fs.existsSync(fullThumbPath)) fs.unlinkSync(fullThumbPath);
+//     }
+//   } else if (updates.removePhoto) {
+//     updates.profilePhoto = null;
+//     // updates.profilePhotoThumb = "";
+
+//     // Supprimer les anciennes photos si elles existent et ne sont pas des photos par défaut
+//     if (oldPhoto) {
+//       const fullPhotoPath = path.join("public", oldPhoto);
+//       // const fullThumbPath = path.join('public', oldThumb);
+
+//       if (fs.existsSync(fullPhotoPath)) fs.unlinkSync(fullPhotoPath);
+//       // if (fs.existsSync(fullThumbPath)) fs.unlinkSync(fullThumbPath);
+//     }
+//   }
+
+//   // Mise à jour
+//   const updatedEmployee = await User.findByIdAndUpdate(req.params.id, updates, {
+//     new: true,
+//   }).select("-password");
+
+//   // Préparer la réponse sans reconstruire l'URL
+//   const response = updatedEmployee.toObject();
+//   response.profilePhoto=response.profilePhoto?baseUrl+response.profilePhoto:response.profilePhoto;
+
+//    // Créer une notification pour l'employé
+//   const notification = new Notification({
+//     recipient: employee._id,
+//     message: `Votre profil a été mis à jour par l'administrateur.`,
+//     type: 'profile_updated'
+//   });
+//   await notification.save();
+  
+//     // Émettre l'événement Socket.IO
+//   const io = req.app.get('io');
+//   io.to(`user_${employee._id}`).emit('employee_updated', response);
+//   io.to(`user_${employee._id}`).emit('new_notification', notification);
+  
+  
+
+//     // Notification pour tous les managers
+//   const managers = await User.find({ role: 'manager' }).select('_id');
+//   managers.forEach(manager => {
+//     const managerNotification = new Notification({
+//       recipient: manager._id,
+//       sender: req.user._id,
+//       message: `Le profil de ${employee.name} a été modifié`,
+//       type: 'employee_update'
+//     });
+//     managerNotification.save();
+//     io.to(`user_${manager._id}`).emit('new_notification', managerNotification);
+//   });
+
+
+
+//   res.status(200).json({
+//     message: "Employé mis à jour avec succès",
+//     employee: response,
+//   });
+// });
+
+
+
+
 exports.updateEmployee = asyncHandler(async (req, res) => {
   const employee = await User.findById(req.params.id);
   if (!employee) {
     return res.status(404).json({ message: "Employé non trouvé" });
   }
-const baseUrl=`${req.protocol}://${req.get("host")}/public/`;
+
+  const baseUrl = `${req.protocol}://${req.get("host")}/public/`;
+
+  // Récupérer et normaliser les projets assignés depuis le body
+  let assignedProjectsIds = req.body.assignedProjectsIds;
+
+  console.log("Raw assignedProjectsIds:", assignedProjectsIds);
+  console.log("Type:", typeof assignedProjectsIds);
+
+//assignedProjectsIds = assignedProjectsIds?.filter(id => mongoose.Types.ObjectId.isValid(id));
+
+  // Gestion des différents formats possibles
+  if (!assignedProjectsIds) {
+    assignedProjectsIds = [];
+  } else if (typeof assignedProjectsIds === "string") {
+    // Si c'est une chaîne avec des virgules, la convertir en tableau
+    if (assignedProjectsIds.includes(',')) {
+      assignedProjectsIds = assignedProjectsIds.split(',').map(id => id.trim()).filter(id => id);
+    } else {
+      // Si c'est une seule chaîne ID
+      assignedProjectsIds = [assignedProjectsIds];
+    }
+  } else if (!Array.isArray(assignedProjectsIds)) {
+    assignedProjectsIds = [];
+  }
+
+  console.log("Processed assignedProjectsIds:", assignedProjectsIds);
+
+  // RÉCUPÉRER LES ANCIENS PROJETS ASSIGNÉS VIA LE MODÈLE PROJECT
+  const oldAssignedProjects = await Project.find({ 
+    assignedEmployees: employee._id 
+  }).select('_id');
+
+  const oldAssignedProjectIds = oldAssignedProjects.map(p => p._id.toString());
+
   // Préparer les updates
   const updates = {
     name: req.body.name,
@@ -356,89 +491,333 @@ const baseUrl=`${req.protocol}://${req.get("host")}/public/`;
     cin: req.body.cin || employee.cin,
     role: req.body.role || employee.role,
     removePhoto: req.body.removePhoto === "true" ? true : false,
+    //assignedProjects :assignedProjectsIds,
     updatedAt: new Date(),
+    
   };
 
-  // Gestion de la suppression des anciennes photos
-  const oldPhoto = employee.profilePhoto;
-  //const oldThumb = employee.profilePhotoThumb;
-
   // Gestion de la photo
+  const oldPhoto = employee.profilePhoto;
+
   if (req.file?.profilePhoto) {
-    // Utiliser directement le chemin du middleware
     updates.profilePhoto = req.file.profilePhoto;
     updates.profilePhotoThumb = req.file.profilePhotoThumb;
 
-    // Supprimer les anciennes photos si elles existent et ne sont pas des photos par défaut
-    if (oldPhoto) {
+    if (oldPhoto && oldPhoto !== "default-avatar.png") {
       const fullPhotoPath = path.join("public", oldPhoto);
-      //const fullThumbPath = path.join('public', oldThumb);
-
-      if (fs.existsSync(fullPhotoPath)) fs.unlinkSync(fullPhotoPath);
-      else
-        res.json({
-          message: "photo n'existe pas physiquemnt su le path indiquer",
-        });
-      // if (fs.existsSync(fullThumbPath)) fs.unlinkSync(fullThumbPath);
+      if (fs.existsSync(fullPhotoPath)) {
+        try {
+          fs.unlinkSync(fullPhotoPath);
+        } catch (error) {
+          console.error("Erreur lors de la suppression de l'ancienne photo:", error);
+        }
+      }
     }
   } else if (updates.removePhoto) {
-    updates.profilePhoto = null;
-    // updates.profilePhotoThumb = "";
-
-    // Supprimer les anciennes photos si elles existent et ne sont pas des photos par défaut
-    if (oldPhoto) {
+    updates.profilePhoto = "default-avatar.png";
+    if (oldPhoto && oldPhoto !== "default-avatar.png") {
       const fullPhotoPath = path.join("public", oldPhoto);
-      // const fullThumbPath = path.join('public', oldThumb);
-
-      if (fs.existsSync(fullPhotoPath)) fs.unlinkSync(fullPhotoPath);
-      // if (fs.existsSync(fullThumbPath)) fs.unlinkSync(fullThumbPath);
+      if (fs.existsSync(fullPhotoPath)) {
+        try {
+          fs.unlinkSync(fullPhotoPath);
+        } catch (error) {
+          console.error("Erreur lors de la suppression de l'ancienne photo:", error);
+        }
+      }
     }
   }
 
-  // Mise à jour
-  const updatedEmployee = await User.findByIdAndUpdate(req.params.id, updates, {
-    new: true,
-  }).select("-password");
+  // Mise à jour de l'employé (sans modifier assignedProjects dans User)
+  const updatedEmployee = await User.findByIdAndUpdate(
+    req.params.id, 
+    updates, 
+    
+    { new: true }
+  ).select("-password");
 
-  // Préparer la réponse sans reconstruire l'URL
+  await User.findByIdAndUpdate(employee._id, {
+  $set: { assignedProjects: assignedProjectsIds },
+});
+
+  // Préparer la réponse
   const response = updatedEmployee.toObject();
-  response.profilePhoto=response.profilePhoto?baseUrl+response.profilePhoto:response.profilePhoto;
+  response.profilePhoto = response.profilePhoto ? baseUrl + response.profilePhoto : baseUrl + "default-avatar.png";
 
-   // Créer une notification pour l'employé
-  const notification = new Notification({
+  const io = req.app.get('io');
+
+  // Détecter les changements d'assignation
+  const newAssignedProjects = assignedProjectsIds;
+
+  const removedProjects = oldAssignedProjectIds.filter(
+    id => !newAssignedProjects.includes(id)
+  );
+
+  const addedProjects = newAssignedProjects.filter(
+    id => !oldAssignedProjectIds.includes(id)
+  );
+
+  console.log("Removed projects:", removedProjects);
+  console.log("Added projects:", addedProjects);
+
+  // MISE À JOUR DES PROJETS - Synchronisation des employés assignés
+  if (removedProjects.length > 0 || addedProjects.length > 0) {
+    try {
+      // Valider et nettoyer les IDs
+      const validRemovedProjects = removedProjects.filter(id => 
+        id && mongoose.Types.ObjectId.isValid(id)
+      );
+      const validAddedProjects = addedProjects.filter(id => 
+        id && mongoose.Types.ObjectId.isValid(id)
+      );
+
+      // Retirer l'employé des projets désassignés
+      if (validRemovedProjects.length > 0) {
+        await Project.updateMany(
+          { _id: { $in: validRemovedProjects } },
+          { $pull: { assignedEmployees: employee._id } }
+        );
+      }
+
+      // Ajouter l'employé aux nouveaux projets assignés
+      if (validAddedProjects.length > 0) {
+        await Project.updateMany(
+          { _id: { $in: validAddedProjects } },
+          { $addToSet: { assignedEmployees: employee._id } }
+        );
+      }
+    } catch (error) {
+      console.error("Erreur lors de la synchronisation des projets:", error);
+      return res.status(400).json({
+        message: "Erreur lors de la mise à jour des assignations de projets",
+        error: error.message
+      });
+    }
+  }
+
+  // RÉCUPÉRER LES NOUVEAUX PROJETS ASSIGNÉS POUR LA RÉPONSE
+  const newProjects = await Project.find({ 
+    assignedEmployees: employee._id 
+  }).select('name description company status priority logo');
+
+  // Ajouter l'URL complète pour les logos des projets
+  const projectsWithUrls = newProjects.map(project => {
+    const projectObj = project.toObject();
+    projectObj.logo = projectObj.logo ? baseUrl + projectObj.logo : null;
+    return projectObj;
+  });
+const sender = await User.findById(req.user._id).select("_id name");
+
+  response.assignedProjects = projectsWithUrls;
+
+  // Notification pour l'employé modifié
+  const employeeNotification = new Notification({
     recipient: employee._id,
-    message: `Votre profil a été mis à jour par l'administrateur.`,
+    sender: sender._id,
+    message: `Votre profil a été mis à jour par l'administrateur ${sender.name}.`,
     type: 'profile_updated'
   });
-  await notification.save();
-  
-    // Émettre l'événement Socket.IO
-  const io = req.app.get('io');
-  io.to(`user_${employee._id}`).emit('employee_updated', response);
-  io.to(`user_${employee._id}`).emit('new_notification', notification);
-  
-  
+  await employeeNotification.save();
 
-    // Notification pour tous les managers
+  // Notifications pour les changements d'assignation aux projets
+  if (removedProjects.length > 0 || addedProjects.length > 0) {
+
+    // Notifications pour les projets retirés
+    for (const projectId of removedProjects) {
+      if (!mongoose.Types.ObjectId.isValid(projectId)) continue;
+      
+      const project = await Project.findById(projectId);
+      if (project) {
+        // Notification à l'employé
+        const unassignNotification = new Notification({
+          recipient: employee._id,
+          sender: req.user._id,
+          project: projectId,
+          message: `Vous avez été retiré du projet "${project.name}" par ${sender.name}`,
+          type: "project_unassigned"
+        });
+        await unassignNotification.save();
+        io.to(`user_${employee._id}`).emit('new_notification', unassignNotification);
+
+        // Notification aux managers du projet
+        const projectManagers = await User.find({
+          role: 'manager',
+          assignedProjects: projectId
+        });
+
+        for (const manager of projectManagers) {
+          const managerNotification = new Notification({
+            recipient: manager._id,
+            sender: req.user._id,
+            project: projectId,
+            message: `${employee.name} a été retiré du projet "${project.name}" par ${sender.name}`,
+            type: "project_team_updated"
+          });
+          await managerNotification.save();
+          io.to(`user_${manager._id}`).emit('new_notification', managerNotification);
+        }
+
+        // Notification aux autres membres du projet (sauf l'employé retiré)
+        const remainingMembers = await User.find({
+          _id: { $ne: employee._id },
+          assignedProjects: projectId
+        });
+
+        for (const member of remainingMembers) {
+          const memberNotification = new Notification({
+            recipient: member._id,
+            sender: req.user._id,
+            project: projectId,
+            message: `${employee.name} a été retiré du projet "${project.name}"`,
+            type: "project_team_updated"
+          });
+          await memberNotification.save();
+          io.to(`user_${member._id}`).emit('new_notification', memberNotification);
+        }
+
+        // Émettre l'événement de mise à jour du projet
+        const updatedProject = await Project.findById(projectId)
+          .populate('assignedEmployees', 'name position profilePhoto')
+          .lean();
+        
+        // Ajouter les URLs aux photos de profil
+        if (updatedProject.assignedEmployees) {
+          updatedProject.assignedEmployees = updatedProject.assignedEmployees.map(emp => ({
+            ...emp,
+            profilePhoto: emp.profilePhoto ? baseUrl + emp.profilePhoto : baseUrl + "default-avatar.png"
+          }));
+        }
+        
+        io.to(`project_${projectId}`).emit('project_updated', updatedProject);
+      }
+    }
+
+    // Notifications pour les nouveaux projets assignés
+    for (const projectId of addedProjects) {
+      if (!mongoose.Types.ObjectId.isValid(projectId)) continue;
+      
+      const project = await Project.findById(projectId);
+      if (project) {
+        // Notification à l'employé
+        const assignNotification = new Notification({
+          recipient: employee._id,
+          sender: req.user._id,
+          project: projectId,
+          message: `Vous avez été assigné au projet "${project.name}" par ${sender.name}`,
+          type: "project_assigned"
+        });
+        await assignNotification.save();
+       io.to(`user_${employee._id}`).emit('new_notification', assignNotification);
+
+        // Notification aux autres membres du projet
+        const projectMembers = await User.find({
+          _id: { $ne: employee._id },
+          assignedProjects: projectId
+        });
+
+        for (const member of projectMembers) {
+          const memberNotification = new Notification({
+            recipient: member._id,
+            sender: req.user._id,
+            project: projectId,
+            message: `${employee.name} a rejoint le projet "${project.name}"`,
+            type: "project_team_updated"
+          });
+          await memberNotification.save();
+          io.to(`user_${member._id}`).emit('new_notification', memberNotification);
+        }
+
+        // Émettre l'événement de mise à jour du projet
+        const updatedProject = await Project.findById(projectId)
+          .populate('assignedEmployees', 'name position profilePhoto')
+          .lean();
+        
+        // Ajouter les URLs aux photos de profil
+        if (updatedProject.assignedEmployees) {
+          updatedProject.assignedEmployees = updatedProject.assignedEmployees.map(emp => ({
+            ...emp,
+            profilePhoto: emp.profilePhoto ? baseUrl + emp.profilePhoto : baseUrl + "default-avatar.png"
+          }));
+        }
+        
+        io.to(`project_${projectId}`).emit('project_updated', updatedProject);
+        io.to(`user_${employee._id}`).emit('project_assigned',  {
+          project: updatedProject,
+          notification: assignNotification});
+      }
+    }
+  }
+
+  // Émettre les événements Socket.IO
+  io.to(`user_${employee._id}`).emit('employee_updated', response);
+  io.to(`user_${employee._id}`).emit('new_notification', employeeNotification);
+
+  // Rafraîchir la liste des projets pour tous les concernés
+  if (removedProjects.length > 0 || addedProjects.length > 0) {
+    const allConcernedUsers = [
+      employee._id,
+      ...(await User.find({
+        $or: [
+          { assignedProjects: { $in: [...removedProjects, ...addedProjects] } },
+          { role: 'manager' }
+        ]
+      }).distinct('_id'))
+    ];
+
+    allConcernedUsers.forEach(userId => {
+      io.to(`user_${userId}`).emit('refresh_projects');
+    });
+  }
+
+  // Notification pour tous les managers
   const managers = await User.find({ role: 'manager' }).select('_id');
-  managers.forEach(manager => {
+  for (const manager of managers) {
     const managerNotification = new Notification({
       recipient: manager._id,
       sender: req.user._id,
       message: `Le profil de ${employee.name} a été modifié`,
       type: 'employee_update'
     });
-    managerNotification.save();
+    await managerNotification.save();
     io.to(`user_${manager._id}`).emit('new_notification', managerNotification);
-  });
-
-
+  }
 
   res.status(200).json({
     message: "Employé mis à jour avec succès",
     employee: response,
   });
 });
+
+// Route pour récupérer tous les projets (utile pour le frontend)
+exports.getProjects = asyncHandler(async (req, res) => {
+  try {
+    const projects = await Project.find()
+      .select('name description company status priority assignedEmployees logo')
+      .populate('assignedEmployees', 'name position')
+      .sort({ createdAt: -1 });
+    
+    const baseUrl = `${req.protocol}://${req.get("host")}/public/`;
+    
+    // Ajouter l'URL complète pour les logos
+    const projectsWithUrls = projects.map(project => {
+      const projectObj = project.toObject();
+      projectObj.logo = projectObj.logo ? baseUrl + projectObj.logo : null;
+      return projectObj;
+    });
+    
+    res.json({
+      success: true,
+      data: projectsWithUrls
+    });
+  } catch (error) {
+    console.error("Error fetching projects:", error);
+    res.status(500).json({
+      success: false,
+      message: "Erreur lors du chargement des projets"
+    });
+  }
+});
+
+
 
 // Ajout de la réinitialisation du mot de passe
 exports.resetPassword = asyncHandler(async (req, res) => {

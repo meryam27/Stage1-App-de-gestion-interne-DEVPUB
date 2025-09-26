@@ -1,86 +1,126 @@
-/* TaskAddForm.module.css */
-
 .modalOverlay {
   position: fixed;
   top: 0;
   left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(40, 40, 48, 0.8);
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
-  backdrop-filter: blur(6px);
+  padding: 2rem;
+  backdrop-filter: blur(8px);
+  animation: overlayFadeIn 0.3s ease;
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+  }
 }
 
 .addTaskForm {
-  background: linear-gradient(145deg, #f8f9fa, #ffffff);
-  border-radius: 16px;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
-  width: 90%;
+  background: #ffffff;
+  padding: 3rem;
+  border-radius: 1.6rem;
+  width: 100%;
   max-width: 600px;
   max-height: 90vh;
   overflow-y: auto;
-  padding: 3rem;
   position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  animation: fadeInUp 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  border: 1px solid #f0f0f0;
+  animation: formSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes formSlideIn {
+  from {
+    transform: translateY(-30px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
 }
 
 .addTaskForm h2 {
-  margin: 0 0 2.5rem 0;
-  font-size: 2rem;
-  color: #2c3e50;
-  font-weight: 600;
-  background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin-bottom: 2.5rem;
   text-align: center;
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .closeButton {
   position: absolute;
-  top: 1.8rem;
-  right: 1.8rem;
-  background: linear-gradient(145deg, #f0f0f0, #ffffff);
+  top: 2rem;
+  right: 2rem;
+  background: #f8fafc;
   border: none;
-  width: 32px;
-  height: 32px;
+  width: 3.5rem;
+  height: 3.5rem;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #7f8c8d;
+  color: #64748b;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  font-size: 1.8rem;
 }
 
 .closeButton:hover {
-  color: #e74c3c;
+  background: #e2e8f0;
+  color: #475569;
   transform: rotate(90deg);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.errorMessage {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 1.2rem 1.5rem;
+  border-radius: 0.8rem;
+  margin-bottom: 2rem;
+  border-left: 4px solid #dc2626;
+  font-size: 1.4rem;
+  font-weight: 500;
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
 }
 
 .formGroup {
-  margin-bottom: 1.8rem;
+  margin-bottom: 2.2rem;
   position: relative;
 }
 
 .formGroup label {
   display: block;
   margin-bottom: 0.8rem;
-  font-weight: 500;
-  color: #4a5568;
   font-size: 1.4rem;
-  padding-left: 0.5rem;
+  font-weight: 600;
+  color: #374151;
+  transition: color 0.3s ease;
 }
 
 .requiredField::after {
   content: " *";
-  color: #e53e3e;
+  color: #dc2626;
 }
 
 .formGroup input,
@@ -88,99 +128,201 @@
 .formGroup textarea {
   width: 100%;
   padding: 1.2rem 1.5rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.8rem;
   font-size: 1.4rem;
+  color: #1f2937;
+  background: #ffffff;
   transition: all 0.3s ease;
-  background-color: rgba(247, 250, 252, 0.8);
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+  font-family: inherit;
+  box-sizing: border-box;
 }
 
 .formGroup input:focus,
 .formGroup select:focus,
 .formGroup textarea:focus {
-  border-color: #4299e1;
-  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
   outline: none;
-  background-color: white;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  transform: translateY(-1px);
+}
+
+.formGroup input:hover,
+.formGroup select:hover,
+.formGroup textarea:hover {
+  border-color: #d1d5db;
 }
 
 .formGroup textarea {
-  min-height: 120px;
+  min-height: 100px;
   resize: vertical;
+  line-height: 1.5;
 }
 
-.errorMessage {
-  color: #e53e3e;
-  background: linear-gradient(90deg, rgba(254, 215, 215, 0.3), rgba(254, 215, 215, 0.5));
-  padding: 1.2rem 1.5rem;
-  border-radius: 10px;
-  margin-bottom: 2rem;
-  font-size: 1.3rem;
-  border-left: 4px solid #e53e3e;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+/* Styles spécifiques pour les selects */
+.formGroup select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1.5rem center;
+  background-size: 1.6rem;
+  padding-right: 4.5rem;
+}
+
+/* Style pour l'input de type number */
+.formGroup input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.formGroup input[type="number"]::-webkit-outer-spin-button,
+.formGroup input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Style pour l'input de type date */
+.formGroup input[type="date"] {
+  position: relative;
+}
+
+.formGroup input[type="date"]::-webkit-calendar-picker-indicator {
+  background: transparent;
+  bottom: 0;
+  color: transparent;
+  cursor: pointer;
+  height: auto;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: auto;
+}
+
+/* Animation pour les champs requis */
+.formGroup input:required:not(:placeholder-shown):invalid,
+.formGroup select:required:not(:placeholder-shown):invalid {
+  border-color: #ef4444;
+}
+
+.formGroup input:required:not(:placeholder-shown):valid,
+.formGroup select:required:not(:placeholder-shown):valid {
+  border-color: #10b981;
 }
 
 .buttonGroup {
   display: flex;
   gap: 1.5rem;
-  margin-top: 2.5rem;
+  margin-top: 3rem;
+  flex-wrap: wrap;
 }
 
 .submitButton,
 .cancelButton {
   flex: 1;
-  padding: 1.4rem;
-  border-radius: 10px;
-  font-size: 1.4rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 140px;
+  padding: 1.4rem 2rem;
   border: none;
-  letter-spacing: 0.5px;
+  border-radius: 0.8rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
 }
 
 .submitButton {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
   color: white;
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
 }
 
 .submitButton:hover {
-  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+  background: linear-gradient(135deg, #1e40af, #2563eb);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.submitButton:active {
+  transform: translateY(0);
 }
 
 .cancelButton {
-  background: linear-gradient(135deg, #edf2f7, #e2e8f0);
-  color: #4a5568;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  background: #f8fafc;
+  color: #64748b;
+  border: 2px solid #e2e8f0;
 }
 
 .cancelButton:hover {
-  background: linear-gradient(135deg, #e2e8f0, #cbd5e0);
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
   transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
 }
 
-/* Animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Styles pour les états de chargement */
+.submitButton:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
-/* Responsive adjustments */
+/* Indicateur de champ focus amélioré */
+.formGroup:focus-within label {
+  color: #1e3a8a;
+}
+
+/* Style pour les options des selects */
+.formGroup select option {
+  padding: 1rem;
+  font-size: 1.4rem;
+}
+
+/* Scrollbar personnalisée pour le textarea */
+.formGroup textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.formGroup textarea::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.formGroup textarea::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.formGroup textarea::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Responsive Design */
 @media (max-width: 768px) {
+  .modalOverlay {
+    padding: 1rem;
+  }
+  
   .addTaskForm {
-    padding: 2rem;
-    width: 95%;
+    padding: 2.5rem 2rem;
+    margin: 1rem;
+    max-height: 95vh;
+  }
+  
+  .addTaskForm h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .closeButton {
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 3rem;
+    height: 3rem;
   }
   
   .buttonGroup {
@@ -190,15 +332,65 @@
   
   .submitButton,
   .cancelButton {
-    width: 100%;
+    flex: none;
+    min-width: auto;
   }
 }
 
-/* Custom select arrow */
-.formGroup select {
-  appearance: none;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-  background-repeat: no-repeat;
-  background-position: right 1.5rem center;
-  background-size: 1.2rem;
+@media (max-width: 480px) {
+  .addTaskForm {
+    padding: 2rem 1.5rem;
+    border-radius: 1.2rem;
+  }
+  
+  .addTaskForm h2 {
+    font-size: 1.8rem;
+  }
+  
+  .formGroup {
+    margin-bottom: 1.8rem;
+  }
+  
+  .formGroup input,
+  .formGroup select,
+  .formGroup textarea {
+    padding: 1rem 1.2rem;
+    font-size: 1.6rem; /* Augmenté pour le mobile */
+  }
+}
+
+/* Animation d'entrée pour les champs conditionnels */
+.formGroup {
+  animation: fieldSlideIn 0.5s ease;
+}
+
+@keyframes fieldSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Style pour les champs désactivés */
+.formGroup input:disabled,
+.formGroup select:disabled,
+.formGroup textarea:disabled {
+  background-color: #f9fafb;
+  color: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Effet de profondeur au survol du formulaire */
+.addTaskForm:hover {
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+}
+
+/* Transition douce pour tous les éléments interactifs */
+.addTaskForm * {
+  transition: all 0.3s ease;
 }

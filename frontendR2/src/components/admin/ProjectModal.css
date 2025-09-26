@@ -23,6 +23,7 @@
   position: relative;
   animation: slideIn 0.3s ease;
   overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
 @keyframes slideIn {
@@ -46,6 +47,11 @@
   cursor: pointer;
   color: #666;
   z-index: 10000;
+  transition: color 0.3s ease;
+}
+
+.modal-close-project:hover {
+  color: #333;
 }
 
 .modal-header {
@@ -54,6 +60,8 @@
   gap: 2rem;
   margin-bottom: 0.4rem;
   justify-content: space-around;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #eaeaea;
 }
 
 .modal-logo {
@@ -61,19 +69,24 @@
   height: 8rem;
   border-radius: 1rem;
   object-fit: cover;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .modal-title {
   font-size: 2.5rem;
   font-weight: bold;
   margin: 0;
+  color: #153662;
+  line-height: 1.2;
 }
 
 .modal-subtitle {
   font-size: 1.4rem;
-  color: #888;
+  color: #666;
   margin-top: 0.35rem;
+  line-height: 1.4;
 }
+
 .modal-title-container-projet {
   display: flex;
   flex-direction: column;
@@ -85,16 +98,27 @@
 .modal-description {
   font-size: 1.5rem;
   margin: 1.5rem 0;
-  color: #333;
+  color: #444;
+  line-height: 1.6;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #153662;
 }
 
 .modal-section {
-  margin: 1.5rem 0;
-  font-size: 1.3rem;
-  color: #444;
+  margin: 1.8rem 0;
+  font-size: 1.4rem;
+  color: #333;
   display: flex;
   gap: 4rem;
   align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.modal-section:last-child {
+  border-bottom: none;
 }
 
 .modal-avatars {
@@ -115,108 +139,75 @@
 .employee-count {
   display: block;
   margin-top: 0.6rem;
-  font-size: 1.2rem;
-  color: #666;
+  font-size: 1.3rem;
+  color: #555;
+  font-weight: 500;
 }
+
 strong {
   font-size: 1.4rem;
   color: #153662;
-}
-.modal-avatar {
-  width: 4.2rem;
-  height: 4.2rem;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 0.2rem solid #fff;
-  box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.15);
-  margin-right: 0.6rem;
-}
-/* Nouveaux styles pour la recherche et le filtre */
-.search-filter-container {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-  flex-wrap: wrap;
+  min-width: 120px;
+  display: inline-block;
 }
 
-.search-input-wrapper {
-  position: relative;
-  flex-grow: 1;
-  min-width: 250px;
+/* Badges améliorés */
+.badge {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-transform: capitalize;
 }
 
-.search-icon {
-  position: absolute;
-  left: 1rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #1e3a8a;
-  z-index: 2;
+.badge.status.Active {
+  background-color: #e8f5e9;
+  color: #2e7d32;
 }
 
-.search-input {
-  width: 100%;
-  padding: 0.75rem 1rem 0.75rem 2.5rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  background-color: white;
-  transition: all 0.3s ease;
+.badge.status.Inactive {
+  background-color: #ffebee;
+  color: #c62828;
 }
 
-.search-input:focus {
-  outline: none;
-  border-color: #1e3a8a;
-  box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.2);
+.badge.status.Pending {
+  background-color: #fff3e0;
+  color: #ef6c00;
 }
 
-.filter-dropdown {
-  position: relative;
-  min-width: 180px;
+.badge.priority.High {
+  background-color: #ffebee;
+  color: #c62828;
 }
 
-.filter-icon {
-  position: absolute;
-  left: 1rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #1e3a8a;
-  z-index: 2;
+.badge.priority.Medium {
+  background-color: #fff3e0;
+  color: #ef6c00;
 }
 
-.filter-select {
-  width: 100%;
-  padding: 0.75rem 1rem 0.75rem 2.5rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  background-color: white;
-  appearance: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
+.badge.priority.Low {
+  background-color: #e8f5e9;
+  color: #2e7d32;
 }
 
-.filter-select:focus {
-  outline: none;
-  border-color: #1e3a8a;
-  box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.2);
+/* Progress bar améliorée */
+.progress-bar {
+  width: 200px;
+  height: 8px;
+  background-color: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0 1rem;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .search-filter-container {
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .search-input-wrapper,
-  .filter-dropdown {
-    width: 100%;
-  }
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #153662, #1e4a8a);
+  border-radius: 10px;
+  transition: width 0.3s ease;
 }
-/* Team Section Styles */
-/* Team Section - Modern Design */
+
+/* Team Section améliorée */
 .team-container {
   margin-top: 15px;
   width: 100%;
@@ -257,10 +248,11 @@ strong {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
   overflow: hidden;
+  border: 1px solid #eaeaea;
 }
 
 .team-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
@@ -283,17 +275,6 @@ strong {
   border: 3px solid #f0f2f5;
 }
 
-.status-dot {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 12px;
-  height: 12px;
-  background-color: #4caf50;
-  border-radius: 50%;
-  border: 2px solid white;
-}
-
 .employee-info {
   flex-grow: 1;
 }
@@ -303,44 +284,14 @@ strong {
   font-size: 15px;
   color: #2d3748;
   font-weight: 600;
+  line-height: 1.3;
 }
 
 .employee-info .position {
   margin: 0;
   font-size: 13px;
-  color: #718096;
-}
-
-.employee-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.action-btn {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s;
-  color: white;
-  font-size: 13px;
-}
-
-.action-btn:hover {
-  transform: scale(1.1);
-}
-
-.action-btn.message {
-  background-color: #25d366;
-}
-
-.action-btn.email {
-  background-color: #d44638;
+  color: #666;
+  line-height: 1.3;
 }
 
 .no-team {
@@ -352,6 +303,7 @@ strong {
   border-radius: 12px;
   margin-bottom: 15px;
   text-align: center;
+  border: 2px dashed #dee2e6;
 }
 
 .no-team img {
@@ -359,7 +311,7 @@ strong {
   height: 80px;
   border-radius: 50%;
   margin-bottom: 15px;
-  opacity: 0.6;
+  opacity: 0.5;
   filter: grayscale(50%);
 }
 
@@ -368,4 +320,67 @@ strong {
   font-style: italic;
   margin: 0;
   font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-content-project {
+    width: 95%;
+    height: 90%;
+    padding: 1.5rem;
+  }
+  
+  .modal-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .modal-title-container-projet {
+    margin-right: 0;
+  }
+  
+  .modal-section {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  
+  .progress-bar {
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+  
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .modal-title {
+    font-size: 2rem;
+  }
+  
+  strong {
+    min-width: auto;
+  }
+}
+
+/* Amélioration de la lisibilité */
+.modal-content-project {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+}
+
+/* Contraste amélioré */
+.modal-title, .modal-section strong {
+  color: #153662;
+}
+
+.modal-description, .employee-info .position, .modal-subtitle {
+  color: #555;
+}
+
+/* États de hover */
+.team-card, .modal-close-project {
+  transition: all 0.3s ease;
 }

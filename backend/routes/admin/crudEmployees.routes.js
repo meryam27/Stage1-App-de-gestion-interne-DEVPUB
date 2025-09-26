@@ -49,6 +49,14 @@ router.post(
   employeesController.createEmployee
 );
 
+router.get(
+  "/projects",
+  authMiddleware,
+  roleMiddleware.roleMiddleware("admin"),
+  employeesController.getProjects
+);
+
+
 // DELETE /api/employees/:id
 router.delete(
   "/:id",

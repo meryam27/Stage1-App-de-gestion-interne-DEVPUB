@@ -365,7 +365,8 @@ exports.getDailyStatsAdmin = async (req, res) => {
       tasks: await Task.find({
         createdAt: { $gte: startOfDay, $lte: endOfDay },
       })
-        .populate("project", "name")
+        .populate("project", "name") 
+        .populate("assignedTo", "name") 
         .sort({ createdAt: -1 }),
     });
   } catch (err) {

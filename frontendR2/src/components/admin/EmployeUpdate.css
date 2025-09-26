@@ -1,297 +1,813 @@
+/* EmployeUpdate.css - Version améliorée */
+
+/* Reset et base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Variables de couleurs professionnelles */
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #34495e;
+  --accent-color: #3498db;
+  --success-color: #27ae60;
+  --warning-color: #f39c12;
+  --danger-color: #e74c3c;
+  --light-gray: #ecf0f1;
+  --medium-gray: #bdc3c7;
+  --dark-gray: #7f8c8d;
+  --text-color: #2c3e50;
+  --border-color: #dfe6e9;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Overlay principal */
 .update-employee-modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.7);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
-  overflow-y: auto;
+  padding: 1rem;
 }
 
+/* Modal principal */
 .update-employee-modal {
-  background-color: white;
-  border-radius: 8px;
-  width: 90%;
-  max-width: 500px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-  padding: 5px 15px;
+  background: white;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-hover);
 }
 
+/* En-tête du modal */
 .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: white;
+  border-radius: 12px 12px 0 0;
+  position: relative;
 }
 
 .modal-header h2 {
   margin: 0;
-  color: #333;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.2px;
 }
 
 .close-btn {
-  background: none;
+  background: rgba(255, 255, 255, 0.15);
   border: none;
-  font-size: 1.5rem;
+  color: white;
+  padding: 0.5rem;
+  border-radius: 50%;
   cursor: pointer;
-  color: #666;
-}
-
-.update-employee-form {
   display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.photo-upload-section {
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  margin-bottom: 15px;
+  justify-content: center;
+  transition: all 0.3s ease;
+  width: 36px;
+  height: 36px;
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-50%) rotate(90deg);
+}
+
+/* Formulaire principal */
+.update-employee-form {
+  padding: 1.8rem;
+}
+
+/* Section photo de profil */
+.photo-upload-section {
+  text-align: center;
+  margin-bottom: 2.2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .photo-preview {
-  width: 100px;
-  height: 100px;
+  width: 110px;
+  height: 110px;
   border-radius: 50%;
-  background-color: #f0f0f0;
+  background-color: var(--light-gray);
   background-size: cover;
   background-position: center;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  margin: 0 auto 1.2rem;
   cursor: pointer;
-  margin-bottom: 10px;
+  border: 3px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-preview:hover {
+  border-color: var(--accent-color);
+  transform: scale(1.05);
+}
+
+.photo-preview::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.photo-preview:hover::after {
+  opacity: 1;
 }
 
 .default-photo-icon {
-  font-size: 2.5rem;
-  color: #999;
+  font-size: 2.8rem;
+  color: var(--dark-gray);
+  z-index: 1;
 }
 
 .upload-btn {
-  background: none;
-  border: none;
-  color: #4caf50;
+  background: var(--light-gray);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  padding: 0.7rem 1.3rem;
+  border-radius: 8px;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 1rem;
-}
-
-.upload-icon {
-  font-size: 1.2rem;
-}
-
-.form-group {
-  position: relative;
-}
-
-.input-icon {
-  position: absolute;
-  left: 15px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #666;
-}
-
-.form-group input,
-.form-group select {
-  width: 100%;
-  padding: 12px 15px 12px 45px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 1rem;
-}
-
-.form-group select {
-  padding-left: 15px;
-}
-
-.form-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.cancel-btn {
-  padding: 10px 10px;
-  background-color: #f0f0f0;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
+  gap: 0.5rem;
+  margin: 0 auto;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
   font-weight: 500;
 }
 
-.submit-btn {
-  padding: 10px 20px;
-  background-color: #4caf50;
+.upload-btn:hover {
+  background: var(--medium-gray);
   color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: 500;
-}
-
-.submit-btn:hover {
-  background-color: #45a049;
-}
-.photo-action-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 10px;
+  transform: translateY(-1px);
 }
 
 .remove-photo-btn {
-  background: #ff4444;
+  background: var(--danger-color);
   color: white;
   border: none;
-  padding: 8px 12px;
-  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 0.9rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
+  margin-top: 0.8rem;
+  transition: all 0.3s ease;
+  font-size: 0.8rem;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  font-weight: 500;
 }
 
 .remove-photo-btn:hover {
-  background: #cc0000;
+  background: #c0392b;
+  transform: translateY(-1px);
 }
 
-/* Reset Password Section - Nouveau Style */
-.reset-password-section {
-  margin: 25px 0;
+/* Groupes de formulaire */
+.form-group {
+  position: relative;
+  margin-bottom: 1.6rem;
   width: 100%;
-  border-top: 1px solid #eee;
-  padding-top: 20px;
 }
 
-.reset-password-btn {
-  background: none;
-  color: #385246;
-  border: 2px solid #0f3a1e;
-  padding: 8px 20px;
-  border-radius: 30px;
+/* Labels pour les champs */
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-color);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Inputs avec labels - REMPLACEMENT DES ICÔNES */
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+  height: 52px;
+  font-family: inherit;
+  color: var(--text-color);
+}
+
+/* Select sans icône */
+.form-group select {
+  padding-left: 15px;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'><path fill='%23666' d='m0 1 2 2 2-2z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 12px;
+}
+
+/* États de focus */
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Placeholder visible */
+.form-group input::placeholder {
+  color: var(--dark-gray);
+  opacity: 0.8;
+}
+
+/* Section assignation des projets */
+.projects-assignment-section {
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.assign-projects-btn {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: white;
+  border: none;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 1.2rem;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  font-size: 1rem;
+  transition: all 0.3s ease;
   font-weight: 500;
-  margin: 0 auto;
+}
+
+.assign-projects-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.selected-projects-info {
+  margin-top: 0.8rem;
+  color: var(--dark-gray);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Section réinitialisation mot de passe */
+.reset-password-section {
+  margin: 2.2rem 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.reset-password-btn {
+  background: var(--warning-color);
+  color: white;
+  border: none;
+  padding: 0.85rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-weight: 500;
 }
 
 .reset-password-btn:hover {
-  background-color: #385246;
-  color: white;
-  box-shadow: 0 3px 6px rgba(36, 41, 59, 0.2);
+  background: #e67e22;
+  transform: translateY(-1px);
 }
 
 .reset-password-form {
-  margin-top: 10px;
-  padding: 0;
-  background: transparent;
-  border: none;
-  animation: fadeIn 0.4s ease-out;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.reset-password-form .form-group {
-  margin-bottom: 12px;
-  position: relative;
+  margin-top: 1.2rem;
+  padding: 1.5rem;
+  background: var(--light-gray);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
 }
 
 .submit-reset-btn {
-  background: linear-gradient(135deg, #416454 0%, #ace4ca 100%);
+  background: var(--danger-color);
   color: white;
   border: none;
-  padding: 10px 10px;
-  border-radius: 30px;
+  padding: 0.85rem 1.5rem;
+  border-radius: 8px;
   cursor: pointer;
-  font-size: 1.2rem;
-  transition: all 0.3s ease;
-  margin-top: 1px;
   width: 100%;
-  box-shadow: 0 2px 5px rgba(74, 107, 223, 0.3);
+  margin-top: 1rem;
+  transition: all 0.3s ease;
+  font-weight: 500;
 }
 
 .submit-reset-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(74, 107, 223, 0.3);
+  background: #c0392b;
+  transform: translateY(-1px);
 }
 
 .reset-success {
-  color: #22552e;
-  margin-top: 15px;
+  color: var(--success-color);
+  margin-top: 0.8rem;
   text-align: center;
-  font-size: 1.2rem;
   font-weight: 500;
-  animation: fadeIn 0.5s ease-out;
+  padding: 0.7rem;
+  background: #d5f4e6;
+  border-radius: 6px;
+  border: 1px solid #a3e4bc;
 }
 
 .reset-error {
-  color: #6d050f;
-  margin-top: 15px;
+  color: var(--danger-color);
+  margin-top: 0.8rem;
   text-align: center;
-  font-size: 1.2rem;
-  animation: shake 0.5s ease-out;
+  font-weight: 500;
+  padding: 0.7rem;
+  background: #fadbd8;
+  border-radius: 6px;
+  border: 1px solid #f5b7b1;
 }
 
-@keyframes shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  20%,
-  60% {
-    transform: translateX(-5px);
-  }
-  40%,
-  80% {
-    transform: translateX(5px);
-  }
+/* Actions du formulaire */
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
 }
 
-/* Style pour l'input du nouveau mot de passe */
-.reset-password-form input {
-  width: 100%;
-  padding: 12px 15px 12px 40px;
-  border: 1px solid #ddd;
+.form-actions button {
+  flex: 1;
+  padding: 0.9rem 1.5rem;
+  border: none;
   border-radius: 8px;
-  font-size: 1.2rem;
-  transition: border 0.3s ease;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
 }
 
-.reset-password-form input:focus {
-  border-color: #385246;
+.cancel-btn {
+  background: var(--dark-gray);
+  color: white;
+}
+
+.cancel-btn:hover {
+  background: #6c7a7d;
+  transform: translateY(-1px);
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: white;
+}
+
+.submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Modal des projets */
+.projects-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1100;
+  padding: 1rem;
+}
+
+.projects-modal {
+  background: white;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 700px;
+  max-height: 80vh;
+  overflow: hidden;
+  box-shadow: var(--shadow-hover);
+}
+
+.projects-modal .modal-header {
+  border-radius: 12px 12px 0 0;
+}
+
+.projects-modal-content {
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Section recherche */
+.search-section {
+  margin-bottom: 1.5rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 15px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+  font-family: inherit;
+}
+
+.search-input:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(74, 107, 223, 0.1);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
 }
 
-.reset-password-form .input-icon {
-  position: absolute;
-  left: 15px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #385246;
+/* Actions des projets */
+.projects-actions {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.select-all-btn,
+.deselect-all-btn {
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--light-gray);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  flex: 1;
+  font-weight: 600;
+}
+
+.select-all-btn:hover {
+  background: var(--success-color);
+  color: white;
+  border-color: var(--success-color);
+  transform: translateY(-1px);
+}
+
+.deselect-all-btn:hover {
+  background: var(--danger-color);
+  color: white;
+  border-color: var(--danger-color);
+  transform: translateY(-1px);
+}
+
+/* Liste des projets */
+.projects-list {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.2rem;
+  flex: 1;
+  background: #fafafa;
+}
+
+.project-checkbox-item {
+  padding: 1.2rem;
+  border-bottom: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+  background: white;
+  margin-bottom: 0.8rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.project-checkbox-item:hover {
+  background: var(--light-gray);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.project-checkbox-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.project-label {
+  display: flex;
+  align-items: flex-start;
+  cursor: pointer;
+  gap: 1rem;
+  width: 100%;
+}
+
+.project-checkbox {
+  margin-top: 0.3rem;
+  transform: scale(1.3);
+  accent-color: var(--accent-color);
+  cursor: pointer;
+}
+
+.project-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.8rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.project-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin: 0;
+  flex: 1;
+  line-height: 1.4;
+}
+
+.project-status {
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.project-status.active {
+  background: #d4edda;
+  color: #155724;
+}
+
+.project-status.inactive {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.project-status.completed {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.project-details {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: var(--dark-gray);
+}
+
+.project-details span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-selected-indicator {
+  background: var(--success-color);
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  margin-top: 0.8rem;
+  display: inline-block;
+  font-weight: 600;
+}
+
+/* Indicateur de sélection */
+.selected-count {
+  text-align: center;
+  padding: 1.2rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  border-top: 1px solid var(--border-color);
+  margin-top: 1rem;
+  background: var(--light-gray);
+  border-radius: 0 0 8px 8px;
+  font-size: 1.1rem;
+}
+
+/* Actions du modal */
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+/* États de chargement et vides */
+.loading-projects,
+.no-projects {
+  text-align: center;
+  padding: 3rem;
+  color: var(--dark-gray);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+.loading-projects {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .update-employee-modal-overlay {
+    padding: 0.5rem;
+  }
+  
+  .update-employee-modal {
+    margin: 0.5rem;
+    max-height: 95vh;
+    max-width: 95%;
+  }
+  
+  .projects-modal {
+    margin: 0.5rem;
+    max-height: 90vh;
+    max-width: 95%;
+  }
+  
+  .modal-header {
+    padding: 1.2rem;
+  }
+  
+  .update-employee-form {
+    padding: 1.2rem;
+  }
+  
+  .project-details {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .project-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+  
+  .projects-actions {
+    flex-direction: column;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .photo-preview {
+    width: 95px;
+    height: 95px;
+  }
+  
+  .form-group input,
+  .form-group select {
+    padding: 12px 15px;
+    height: 48px;
+    font-size: 0.95rem;
+  }
+  
+  .form-group select {
+    padding-left: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-header h2 {
+    font-size: 1.2rem;
+  }
+  
+  .assign-projects-btn,
+  .reset-password-btn {
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
+  }
+  
+  .projects-list {
+    padding: 0.8rem;
+  }
+  
+  .project-checkbox-item {
+    padding: 1rem;
+  }
+  
+  .form-actions button {
+    padding: 0.8rem 1.2rem;
+  }
+}
+
+/* Scrollbar personnalisée */
+.projects-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.projects-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.projects-list::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.projects-list::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Effet de focus accessible */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Correction pour l'alignement des icônes dans les détails du projet */
+.project-details .project-company,
+.project-details .project-priority,
+.project-details .project-members {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Assurer que le texte ne déborde pas */
+.project-name {
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Amélioration de la lisibilité */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+  color: var(--text-color);
+}
+
+/* Animation subtile pour les transitions */
+.update-employee-modal,
+.projects-modal {
+  animation: modalAppear 0.3s ease-out;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }

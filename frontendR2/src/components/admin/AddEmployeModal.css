@@ -131,7 +131,7 @@
   font-size: 1.4rem;
 }
 
-.form-group input {
+.form-group input, .form-group select {
   width: 100%;
   padding: 12px 15px 12px 40px;
   border: 1px solid #ddd;
@@ -140,7 +140,7 @@
   transition: border-color 0.2s;
 }
 
-.form-group input:focus {
+.form-group input:focus, .form-group select:focus {
   outline: none;
   border-color: #4caf50;
 }
@@ -181,6 +181,74 @@
 .submit-btn:hover {
   background-color: #3d8b40;
 }
+
 section option {
   font-size: 1.4rem;
+}
+
+/* STYLES D'ERREUR AMÉLIORÉS POUR MEILLEURE VISIBILITÉ */
+.error-message {
+  display: flex;
+  align-items: center;
+  color: #170202; /* Rouge foncé */
+  background-color: #ffebee; /* Fond rouge clair */
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin-top: 5px;
+  font-size: 0.9rem;
+  border-left: 3px solid #d32f2f;
+}
+
+.general-error {
+  margin-bottom: 15px;
+}
+
+.field-error {
+  margin-top: 5px;
+}
+
+.error-icon {
+  margin-right: 8px;
+}
+
+/* Style pour les champs en erreur */
+input.error, select.error {
+  border-color: #d32f2f !important;
+  background-color: #fff5f5; /* Fond légèrement rosé pour les champs en erreur */
+}
+
+/* Désactiver le bouton pendant la soumission */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Styles responsives pour les petits écrans */
+@media (max-width: 600px) {
+  .add-employee-modal {
+    width: 95%;
+    margin: 10px;
+  }
+  
+  .modal-header h2 {
+    font-size: 1.3rem;
+  }
+  
+  .form-group input, .form-group select {
+    font-size: 1rem;
+    padding: 10px 12px 10px 35px;
+  }
+  
+  .form-group .input-icon {
+    font-size: 1.2rem;
+    left: 12px;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .cancel-btn, .submit-btn {
+    width: 100%;
+  }
 }

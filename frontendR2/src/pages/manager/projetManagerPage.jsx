@@ -64,7 +64,7 @@ const ManagerProjectsPage = () => {
     const fetchData = async () => {
       try {
         const res = await axios.get(
-          `${BASE_URL}api/admin/projects/cards`,
+          `${BASE_URL}/api/admin/projects/cards`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -226,7 +226,6 @@ const ManagerProjectsPage = () => {
               key={project._id} 
               project={project} 
               onDelete={() => {}} // Pas de suppression pour les managers
-              //handelEditClick={() => {}} // Pas d'édition pour les managers
               onClick={() => handleCardClick(project)}
             />
           ))

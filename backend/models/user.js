@@ -42,12 +42,18 @@ const userSchema = new mongoose.Schema({
   profilePhotoThumb: {
       type :String ,
       default:''},
+      assignedProjects: [{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Project'
+  }],
   updatedAt:{
     type: Date,
     default: Date.now
-  }
+  },
+ 
+});
 
- }); 
+
 
 // Middleware de hash du mot de passe (inchangé)
 userSchema.pre("save", async function (next) {

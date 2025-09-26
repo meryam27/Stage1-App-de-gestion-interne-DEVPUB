@@ -55,7 +55,7 @@ const ProjectModal = ({ project, onClose }) => {
           &times;
         </button>
 
-        <div className="modal-header">
+        <div className="modale-header">
           <img
             src={logoUrl || defaultProject}
             alt="Logo du projet"

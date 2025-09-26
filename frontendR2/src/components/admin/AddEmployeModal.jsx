@@ -1,4 +1,5 @@
 import React, { useState, useRef } from "react";
+
 import {
   FiX,
   FiUpload,
@@ -7,7 +8,10 @@ import {
   FiKey,
   FiBriefcase,
   FiCreditCard,
+  FiAlertCircle
 } from "react-icons/fi";
+
+
 import "./AddEmployeModal.css";
 
 const AddEmployeModal = ({ onClose, onSubmit }) => {
@@ -21,7 +25,10 @@ const AddEmployeModal = ({ onClose, onSubmit }) => {
     role: "employee", // Default role
   });
   const [preview, setPreview] = useState(null);
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const fileInputRef = useRef(null);
+
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -29,6 +36,14 @@ const AddEmployeModal = ({ onClose, onSubmit }) => {
       ...prev,
       [name]: value,
     }));
+    
+    // Effacer l'erreur du champ lorsqu'on commence à modifier
+    if (errors[name]) {
+      setErrors(prev => ({
+        ...prev,
+        [name]: ''
+      }));
+    }
   };
 
   const handleFileChange = (e) => {
@@ -45,11 +60,48 @@ const AddEmployeModal = ({ onClose, onSubmit }) => {
       };
       reader.readAsDataURL(file);
     }
+
+    
+    // Effacer l'erreur de photo si elle existe
+    if (errors.profilePhoto) {
+      setErrors(prev => ({
+        ...prev,
+        profilePhoto: ''
+      }));
+    }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    onSubmit(formData);
+    setIsSubmitting(true);
+    setErrors({});
+    
+    try {
+      await onSubmit(formData);
+      // Si réussite, le parent devrait fermer le modal
+    } catch (error) {
+      // Gestion des erreurs venant du serveur
+      if (error.response && error.response.data) {
+        const serverErrors = error.response.data;
+        
+        // Si le serveur renvoie un message d'erreur général
+        if (serverErrors.message) {
+          setErrors(prev => ({ ...prev, general: serverErrors.message }));
+        } 
+        // Si le serveur renvoie des erreurs de validation par champ
+        else if (serverErrors.errors) {
+          setErrors(serverErrors.errors);
+        }
+        // Pour les autres formats d'erreur
+        else {
+          setErrors(prev => ({ ...prev, general: "Une erreur s'est produite" }));
+        }
+      } else {
+        setErrors(prev => ({ ...prev, general: "Erreur de connexion au serveur" }));
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const triggerFileInput = () => {
@@ -67,6 +119,14 @@ const AddEmployeModal = ({ onClose, onSubmit }) => {
         </div>
 
         <form onSubmit={handleSubmit} className="add-employee-form">
+          {/* Message d'erreur général */}
+          {errors.general && (
+            <div className="error-message general-error">
+              <FiAlertCircle className="error-icon" />
+              {errors.general}
+            </div>
+          )}
+
           <div className="photo-upload-section">
             <div
               className="photo-preview"
@@ -91,6 +151,12 @@ const AddEmployeModal = ({ onClose, onSubmit }) => {
               <FiUpload className="upload-icon" />
               {preview ? "Changer la photo" : "Ajouter une photo"}
             </button>
+            {errors.profilePhoto && (
+              <div className="error-message field-error">
+                <FiAlertCircle className="error-icon" />
+                {errors.profilePhoto}
+              </div>
+            )}
           </div>
 
           <div className="form-group">
@@ -103,7 +169,14 @@ const AddEmployeModal = ({ onClose, onSubmit }) => {
               onChange={handleChange}
               required
               style={{ paddingLeft: "4rem" }}
+              className={errors.name ? "error" : ""}
             />
+            {errors.name && (
+              <div className="error-message field-error">
+                <FiAlertCircle className="error-icon" />
+                {errors.name}
+              </div>
+            )}
           </div>
 
           <div className="form-group">
@@ -115,7 +188,14 @@ const AddEmployeModal = ({ onClose, onSubmit }) => {
               value={formData.email}
               onChange={handleChange}
               required
+              className={errors.email ? "error" : ""}
             />
+            {errors.email && (
+              <div className="error-message field-error">
+                <FiAlertCircle className="error-icon" />
+                {errors.email}
+              </div>
+            )}
           </div>
 
           <div className="form-group">
@@ -128,20 +208,34 @@ const AddEmployeModal = ({ onClose, onSubmit }) => {
               onChange={handleChange}
               required
               minLength="6"
+              className={errors.password ? "error" : ""}
             />
+            {errors.password && (
+              <div className="error-message field-error">
+                <FiAlertCircle className="error-icon" />
+                {errors.password}
+              </div>
+            )}
           </div>
+          
           <div className="form-group">
             <select
               name="role"
-              placeholder="admin, manager ou employé "
               value={formData.role}
               onChange={handleChange}
               required
+              className={errors.role ? "error" : ""}
             >
               <option value="employee">Employee</option>
               <option value="admin">Admin</option>
               <option value="manager">Manager</option>
             </select>
+            {errors.role && (
+              <div className="error-message field-error">
+                <FiAlertCircle className="error-icon" />
+                {errors.role}
+              </div>
+            )}
           </div>
 
           <div className="form-group">
@@ -154,7 +248,14 @@ const AddEmployeModal = ({ onClose, onSubmit }) => {
               onChange={handleChange}
               required
               style={{ paddingLeft: "4rem" }}
+              className={errors.position ? "error" : ""}
             />
+            {errors.position && (
+              <div className="error-message field-error">
+                <FiAlertCircle className="error-icon" />
+                {errors.position}
+              </div>
+            )}
           </div>
 
           <div className="form-group">
@@ -167,15 +268,22 @@ const AddEmployeModal = ({ onClose, onSubmit }) => {
               onChange={handleChange}
               required
               style={{ paddingLeft: "4rem" }}
+              className={errors.cin ? "error" : ""}
             />
+            {errors.cin && (
+              <div className="error-message field-error">
+                <FiAlertCircle className="error-icon" />
+                {errors.cin}
+              </div>
+            )}
           </div>
 
           <div className="form-actions">
-            <button type="button" className="cancel-btn" onClick={onClose}>
+            <button type="button" className="cancel-btn" onClick={onClose} disabled={isSubmitting}>
               Annuler
             </button>
-            <button type="submit" className="submit-btn">
-              Ajouter l'employé
+            <button type="submit" className="submit-btn" disabled={isSubmitting}>
+              {isSubmitting ? "Ajout en cours..." : "Ajouter l'employé"}
             </button>
           </div>
         </form>
